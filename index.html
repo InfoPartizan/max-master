@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Master — Программа для автоматизации и бизнес рассылок в Max</title>
+    <meta name="description" content="Универсальный софт для работы с мессенджером Max. Автоматизация, рассылки, парсинг, инвайтинг и ИИ-агенты для вашего бизнеса.">
+    <meta name="keywords" content="рассылка max, автоматизация max, парсинг контактов, max master, инвайт в группы, ии агенты">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=108527532', 'ym');
+        ym(108527532, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #0b0e14;
+            --bg-card: #161b22;
+            --accent: #f59e0b; /* Max Master Amber/Gold */
+            --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --text-main: #e6edf3;
+            --text-dim: #8b949e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        .gradient-text {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent-gradient);
+            transition: transform 0.2s, box-shadow 0.2s;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .price-card.featured {
+            border: 2px solid var(--accent);
+            position: relative;
+        }
+
+        .price-card.featured::before {
+            content: 'ХИТ ПРОДАЖ';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            padding: 2px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            color: #000;
+        }
+
+        .nav-blur {
+            backdrop-filter: blur(10px);
+            background: rgba(11, 14, 20, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="fixed w-full z-50 nav-blur border-b border-white/5">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-[#f59e0b] rounded-lg flex items-center justify-center">
+                    <i class="fa-solid fa-bolt text-black text-xl"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tight">MAX <span class="text-[#f59e0b]">MASTER</span></span>
+            </div>
+            <div class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-wider">
+                <a href="#features" class="hover:text-[#f59e0b] transition">Функции</a>
+                <a href="#how-it-works" class="hover:text-[#f59e0b] transition">Как работает</a>
+                <a href="#pricing" class="hover:text-[#f59e0b] transition">Цены</a>
+                <a href="https://prkr.ru/forum" class="hover:text-[#f59e0b] transition">Форум</a>
+            </div>
+            <a href="https://maxmstr.ru/download" class="btn-primary px-6 py-2 rounded-full font-bold text-sm">СКАЧАТЬ DEMO</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6">
+        <div class="container mx-auto text-center">
+            <h1 class="text-4xl md:text-7xl font-extrabold mb-6 leading-tight">
+                Автоматизация и <br><span class="gradient-text">Бизнес Рассылки Max</span>
+            </h1>
+            <p class="text-lg md:text-xl text-[#8b949e] max-w-3xl mx-auto mb-10">
+                Универсальный софт для работы с мессенджером Max прямо на Вашем ПК. Автоматизация через веб-интерфейс, гарантирующая устойчивость соединения и защиту данных.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-6">
+                <a href="https://maxmstr.ru/download" class="btn-primary px-10 py-4 rounded-xl font-bold text-lg flex items-center justify-center">
+                    <i class="fa-solid fa-download mr-2"></i> Скачать DEMO версию
+                </a>
+                <a href="#pricing" class="bg-white/10 hover:bg-white/20 px-10 py-4 rounded-xl font-bold text-lg transition flex items-center justify-center">
+                    Купить полную версию
+                </a>
+            </div>
+            <div class="mt-16 flex justify-center items-center space-x-8 text-[#8b949e] text-sm grayscale opacity-70">
+                <div class="flex items-center"><i class="fa-brands fa-windows mr-2 text-xl"></i> Windows</div>
+                <div class="flex items-center"><i class="fa-brands fa-apple mr-2 text-xl"></i> macOS</div>
+                <div class="flex items-center"><i class="fa-brands fa-linux mr-2 text-xl"></i> Linux</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section id="features" class="py-20 bg-[#0d1117]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Что умеет <span class="text-[#f59e0b]">Max Master</span>?</h2>
+                <p class="text-[#8b949e]">Мощная программа для Max со всеми необходимыми функциями</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="feature-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-paper-plane text-4xl text-[#f59e0b] mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Рассылка в Max</h3>
+                    <p class="text-[#8b949e] text-sm leading-relaxed">Массовая отправка персонализированных сообщений с текстом, фото и видео. Умные задержки для безопасности.</p>
+                </div>
+                <div class="feature-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-users text-4xl text-[#f59e0b] mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Мульти Аккаунты</h3>
+                    <p class="text-[#8b949e] text-sm leading-relaxed">Поддержка нескольких аккаунтов одновременно. Работа через прокси и возможность отключения веб-версии.</p>
+                </div>
+                <div class="feature-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-robot text-4xl text-[#f59e0b] mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Чат-Боты</h3>
+                    <p class="text-[#8b949e] text-sm leading-relaxed">Автоматические ответы 24/7. Настраиваемые сценарии по ключевым словам для обработки лидов.</p>
+                </div>
+                <div class="feature-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-magnifying-glass text-4xl text-[#f59e0b] mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Парсинг Контактов</h3>
+                    <p class="text-[#8b949e] text-sm leading-relaxed">Извлечение участников из каналов и чатов. Детальная информация и фильтрация по критериям.</p>
+                </div>
+                <div class="feature-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-check-double text-4xl text-[#f59e0b] mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">Max Чекер</h3>
+                    <p class="text-[#8b949e] text-sm leading-relaxed">Проверка на регистрацию в Max по логинам и телефону со сбором дополнительных данных.</p>
+                </div>
+                <div class="feature-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-brain text-4xl text-[#f59e0b] mb-6"></i>
+                    <h3 class="text-xl font-bold mb-3">ИИ Агенты</h3>
+                    <p class="text-[#8b949e] text-sm leading-relaxed">Персональные боты с ИИ ведут диалоги и продают 24/7, обученные на Вашей базе знаний.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Как Это Работает?</h2>
+                <p class="text-[#8b949e]">Простой процесс начала работы с программой</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-[#f59e0b]">1</div>
+                    <h4 class="font-bold mb-2">Скачиваете</h4>
+                    <p class="text-sm text-[#8b949e]">Загрузите программу бесплатно с официального сайта.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-[#f59e0b]">2</div>
+                    <h4 class="font-bold mb-2">Регистрируйтесь</h4>
+                    <p class="text-sm text-[#8b949e]">Заведите аккаунт в пару кликов через Email.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-[#f59e0b]">3</div>
+                    <h4 class="font-bold mb-2">Обучаетесь</h4>
+                    <p class="text-sm text-[#8b949e]">Изучите видеоуроки и документацию.</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/5 rounded-full flex items-center justify-center mx-auto mb-6 text-2xl font-bold text-[#f59e0b]">4</div>
+                    <h4 class="font-bold mb-2">Работаете</h4>
+                    <p class="text-sm text-[#8b949e]">Создавайте рассылки и увеличивайте продажи.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 bg-[#0d1117]">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">Выберите Свой Тариф</h2>
+                <p class="text-[#8b949e]">Прозрачные цены для любых задач</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Price 1 -->
+                <div class="price-card bg-[#161b22] p-10 rounded-3xl border border-white/5">
+                    <h3 class="text-xl font-bold mb-2">ТЕСТ</h3>
+                    <div class="text-4xl font-extrabold mb-6">490 ₽ <span class="text-sm font-normal text-[#8b949e]">/ 24 часа</span></div>
+                    <ul class="space-y-4 mb-10 text-sm text-[#8b949e]">
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Все функции доступны</li>
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Безлимитные рассылки</li>
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Техподдержка 24/7</li>
+                    </ul>
+                    <a href="https://maxmstr.ru/#pricing" class="block text-center bg-white/10 hover:bg-white/20 py-3 rounded-xl font-bold transition">Попробовать</a>
+                </div>
+                <!-- Price 2 -->
+                <div class="price-card featured bg-[#1c2128] p-10 rounded-3xl">
+                    <h3 class="text-xl font-bold mb-2">МЕСЯЦ</h3>
+                    <div class="text-4xl font-extrabold mb-6">4 490 ₽ <span class="text-sm font-normal text-[#8b949e]">/ мес</span></div>
+                    <ul class="space-y-4 mb-10 text-sm text-[#8b949e]">
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Самый популярный выбор</li>
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Все обновления включены</li>
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Обучающие материалы</li>
+                    </ul>
+                    <a href="https://maxmstr.ru/#pricing" class="block text-center btn-primary py-3 rounded-xl font-bold">Купить сейчас</a>
+                </div>
+                <!-- Price 3 -->
+                <div class="price-card bg-[#161b22] p-10 rounded-3xl border border-white/5">
+                    <h3 class="text-xl font-bold mb-2">НАВСЕГДА</h3>
+                    <div class="text-4xl font-extrabold mb-6">14 990 ₽ <span class="text-sm font-normal text-[#8b949e]">/ безлимит</span></div>
+                    <ul class="space-y-4 mb-10 text-sm text-[#8b949e]">
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Пожизненная лицензия</li>
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Приоритетная поддержка</li>
+                        <li><i class="fa-solid fa-check text-[#f59e0b] mr-2"></i> Доступ в закрытый чат</li>
+                    </ul>
+                    <a href="https://maxmstr.ru/#pricing" class="block text-center bg-white/10 hover:bg-white/20 py-3 rounded-xl font-bold transition">Выбрать Pro</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="container mx-auto px-6 flex flex-col md:row justify-between items-center">
+            <div class="flex items-center space-x-2 mb-6 md:mb-0">
+                <span class="text-xl font-bold">MAX <span class="text-[#f59e0b]">MASTER</span></span>
+            </div>
+            <div class="flex space-x-6 text-2xl">
+                <a href="https://prkr.ru/kanal" class="hover:text-[#f59e0b] transition"><i class="fa-brands fa-telegram"></i></a>
+                <a href="https://prkr.ru/youtube" class="hover:text-[#f59e0b] transition"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://prkr.ru/vk" class="hover:text-[#f59e0b] transition"><i class="fa-brands fa-vk"></i></a>
+            </div>
+            <p class="mt-6 md:mt-0 text-sm text-[#8b949e]">© 2024 Max Master. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
